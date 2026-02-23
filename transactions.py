@@ -6,6 +6,7 @@ from typing import List, Tuple
 CURRENCY_SYMBOL = "R"
 # TODO: Remove the TRANSACTION_TYPES constant below - we are not using it in the Transaction class
 
+
 class Transaction:
     def __init__(self, date, description, amount, category):
         self.date = date
@@ -35,11 +36,11 @@ def calculate_total_expenses(transactions: List[Transaction]) -> Decimal:
         >>> calculate_total_expenses(transactions)
         Decimal('-2000.00')
     """
-    total_expense=Decimal(0)
+    total_expense = Decimal(0)
 
     for transaction in transactions:
-        if transaction.amount<0:
-            total_expense+=transaction.amount
+        if transaction.amount < 0:
+            total_expense += transaction.amount
 
     return total_expense
 
@@ -47,20 +48,21 @@ def calculate_total_expenses(transactions: List[Transaction]) -> Decimal:
 # TODO: Implement this function to sum all transactions with positive amounts
 def calculate_total_income(transactions: List[Transaction]) -> Decimal:
     """Calculates the total income from a list of transactions.
-    
+
     Args:
         transactions: A list of Transaction objects.
 
     Returns:
         The total income as a Decimal (should be positive).
     """
-    total_income=Decimal(0)
+    total_income = Decimal(0)
 
     for transaction in transactions:
-        if transaction.amount>0:
-            total_income+=transaction.amount
+        if transaction.amount > 0:
+            total_income += transaction.amount
 
     return total_income
+
 
 # NOTE: This function is already complete - no changes needed here!
 def format_currency(amount: Decimal) -> str:
@@ -79,8 +81,10 @@ def format_currency(amount: Decimal) -> str:
     """
     return f"{CURRENCY_SYMBOL} {amount:,.2f}"
 
+
 # TODO: Remove the entire add_transaction function below (no longer needed with Transaction class)
 # Done Removed add transaction
+
 
 # TODO: Update this function to work with Transaction objects instead of dicts.
 # Change List[dict] to List[Transaction], use dot notation (t.amount), and update docstring.
@@ -108,11 +112,3 @@ def calculate_balance(transactions: List[Transaction]) -> Decimal:
     # Total balance is the sum of incomes and expenses. Expenses are negative,
     # so add them to income (don't subtract expenses again).
     return calculate_total_income(transactions) + calculate_total_expenses(transactions)
-
-# TODO: Remove the entire get_expense_total function below (replaced by calculate_total_expenses)
-
-# TODO: Remove the entire check_budget function below (not needed for this tutorial)
-
-# TODO: Remove the entire display_transactions function below (not needed for this tutorial)
-
-# TODO: Remove the entire if __name__ == "__main__": block below (old example code)
