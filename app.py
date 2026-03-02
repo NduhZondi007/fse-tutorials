@@ -1,5 +1,5 @@
 from loguru import logger
-
+from decimal import Decimal
 from transactions import Transaction, Category, calculate_financial_summary
 from database import get_session
 from sqlalchemy import select
@@ -32,8 +32,8 @@ def main():
     finally:
         session.close()
         # TODO: Once you have added the Entertainment category and sample  expenses, uncomment the lines below to display them!
-        # display_transactions_by_category("Job")
-        # display_transactions_by_category("Entertainment")
+        display_transactions_by_category("Job")
+        display_transactions_by_category("Entertainment")
 
 
 # TODO: Add the entertainment category, if it does not already exist
@@ -41,7 +41,18 @@ def main():
 def add_entertainment_category():
     session = get_session()
     try:
-        pass
+        # check if entertainment category exists already
+        # if it does not exist, create it
+        category_exists = session.execute(
+            select(Category).where(Category.name == "Entertainment")).first()
+        
+        
+        if not category_exists:
+            new_category = Category(name="Entertainment")
+            session.add(new_category)
+            session.commit()
+            
+
     finally:
         session.close()
 
@@ -51,23 +62,65 @@ def add_entertainment_category():
 def add_entertainment_expenses():
     session = get_session()
     try:
-        pass
+        entertainment_category = session.execute(
+            select(Category).where(Category.name == "Entertainment")
+        ).scalar_one_or_none()
+
+        if not entertainment_category:
+            logger.error("Entertainment category does not exist. Please add it first.")
+            return
+
+        sample_expenses = [
+            Transaction(
+                date="2024-02-15",
+                description="Movie Tickets",
+                amount=Decimal("-150.00"),
+                category_ref=entertainment_category,
+            ),
+            Transaction(
+                date="2024-02-20",
+                description="Concert",
+                amount=Decimal("-500.00"),
+                category_ref=entertainment_category,
+            ),
+        ]
+
+        session.add_all(sample_expenses)
+        session.commit()
+
+    except Exception as e:
+        logger.error(f"Error adding sample entertainment expenses: {e}")
+        session.rollback()
+
     finally:
         session.close()
-
 
 # TODO: Display all transactions for a given category name
 def display_transactions_by_category(category_name: str):
     session = get_session()
     try:
-        pass
+        category = session.execute(
+            select(Category).where(Category.name == category_name)
+        ).scalar_one_or_none()
+
+        if not category:
+            logger.error(f"Category '{category_name}' does not exist.")
+            return
+
+        transactions = session.execute(
+            select(Transaction).where(Transaction.category_id == category.id)
+        ).scalars().all()
+
+        print(f"\nTransactions in category '{category_name}':")
+        for t in transactions:
+            print(t)
+
     except Exception as e:
         logger.error(
             f"Error displaying transactions for category '{category_name}': {e}"
         )
     finally:
         session.close()
-
 
 if __name__ == "__main__":
     main()
