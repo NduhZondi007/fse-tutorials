@@ -4,19 +4,25 @@
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Financial Snapshot</title>
-	<link rel="stylesheet" href="style.css" />
+	<title>Wealth-Wise | Financial Snapshot</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="customer.css" />
 </head>
 
 <body>
 	<main class="layout">
 		<section class="header">
 			<div>
-				<p class="eyebrow">Wealth-Wise</p>
+				<div class="header-brand">
+					<div class="header-logo">&#9670;</div>
+					<p class="eyebrow">Wealth-Wise</p>
+				</div>
 				<h1>Financial Summary</h1>
 				<p class="sub">Live data from your Flask API</p>
 			</div>
-			<button id="refresh" class="btn">Refresh Summary</button>
+			<button id="refresh" class="btn">&#8635; Refresh</button>
 		</section>
 
 		<section class="cards" id="summary-cards">
@@ -41,7 +47,7 @@
 		<section class="charts">
 			<div class="charts__header">
 				<h2>Expenses vs Income</h2>
-				<button id="load-charts" class="btn ghost">Load Charts</button>
+				<button id="load-charts" class="btn ghost">Load Charts &#8594;</button>
 			</div>
 			<div class="charts__grid" id="chart-grid">
 				<p class="muted" id="chart-empty">Charts will appear here.</p>

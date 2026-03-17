@@ -4,17 +4,26 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Financial Dashboard</title>
+    <title>Wealth-Wise | Financial Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}" />
 </head>
 
 <body>
     <div class="container">
+
+        <!-- Hero / Header -->
         <header class="hero">
             <div class="hero__content">
+                <div class="hero__brand">
+                    <div class="hero__logo">&#9670;</div>
+                    <span class="hero__brand-name">Wealth-Wise</span>
+                </div>
                 <span class="badge">Live Dashboard</span>
-                <h1>Financial Management System</h1>
-                <p class="subtitle">Track, analyze, and optimize your financial health</p>
+                <h1>Financial Management</h1>
+                <p class="subtitle">Track, analyze, and optimize your financial health in real time</p>
             </div>
         </header>
 
@@ -24,7 +33,7 @@
         <div class="alerts">
             {% for category, message in messages %}
             <div class="alert alert--{{ category }}">
-                <span class="alert__icon">{% if category == 'success' %}✓{% else %}!{% endif %}</span>
+                <span class="alert__icon">{% if category == 'success' %}&#10003;{% else %}!{% endif %}</span>
                 <p>{{ message }}</p>
             </div>
             {% endfor %}
@@ -35,56 +44,51 @@
         <!-- Financial Summary Cards -->
         <section class="metrics">
             <article class="metric-card">
-                <div class="metric-card__icon">💰</div>
+                <div class="metric-card__icon">&#128176;</div>
                 <div class="metric-card__content">
                     <p class="metric-card__label">Daily Burn Rate</p>
                     <p class="metric-card__value">{{ report['Daily Burn Rate'] }}</p>
                 </div>
             </article>
             <article class="metric-card">
-                <div class="metric-card__icon">🎉</div>
+                <div class="metric-card__icon">&#127881;</div>
                 <div class="metric-card__content">
                     <p class="metric-card__label">Entertainment %</p>
                     <p class="metric-card__value">{{ report['Entertainment %'] }}</p>
                 </div>
             </article>
             <article class="metric-card">
-                <div class="metric-card__icon">🏠</div>
+                <div class="metric-card__icon">&#127968;</div>
                 <div class="metric-card__content">
                     <p class="metric-card__label">Essential Coverage</p>
                     <p class="metric-card__value">{{ report['Essential Coverage'] }}</p>
                 </div>
             </article>
             <article class="metric-card">
-                <div class="metric-card__icon">💎</div>
+                <div class="metric-card__icon">&#128142;</div>
                 <div class="metric-card__content">
                     <p class="metric-card__label">Net Savings</p>
                     <p class="metric-card__value">{{ report['Net Savings'] }}</p>
                 </div>
             </article>
-
-
             <article class="metric-card">
-                <div class="metric-card__icon">💸</div>
+                <div class="metric-card__icon">&#128184;</div>
                 <div class="metric-card__content">
                     <p class="metric-card__label">Largest Expense</p>
                     <p class="metric-card__value">
                         {% if largest_expense %}
-                        R {{ "%.2f"|format(largest_expense.amount|abs) }} - {{ largest_expense.description }}
+                        R {{ "%.2f"|format(largest_expense.amount|abs) }} &mdash; {{ largest_expense.description }}
                         {% else %}
                         No expenses yet
                         {% endif %}
                     </p>
                 </div>
             </article>
-
             <article class="metric-card">
-                <div class="metric-card__icon">📊</div>
+                <div class="metric-card__icon">&#128202;</div>
                 <div class="metric-card__content">
                     <p class="metric-card__label">Average Transaction</p>
-                    <p class="metric-card__value">
-                        R {{ "%.2f"|format(avg_transaction) }}
-                    </p>
+                    <p class="metric-card__value">R {{ "%.2f"|format(avg_transaction) }}</p>
                 </div>
             </article>
         </section>
@@ -119,25 +123,12 @@
                     </div>
                     <div class="form-group">
                         <label for="description">Description</label>
-                        <input type="text" id="description" name="description" placeholder="e.g., Grocery shopping"
-                            required />
+                        <input type="text" id="description" name="description" placeholder="e.g., Grocery shopping" required />
                     </div>
                     <div class="form-group">
                         <label for="amount">Amount (R)</label>
                         <input type="number" id="amount" name="amount" step="0.01" placeholder="0.00" required />
                     </div>
-                    <script>
-                        const amountInput = document.getElementById('amount');
-                        amountInput.addEventListener('input', function() {
-                            if (this.value < 0) {
-                                this.style.color = '#EF4444';
-                            } else if (this.value > 0) {
-                                this.style.color = '#10B981';
-                            } else {
-                                this.style.color = '';
-                            }
-                        });
-                    </script>
                     <div class="form-group">
                         <label for="category">Category</label>
                         <select id="category" name="category" required>
@@ -171,7 +162,7 @@
             <div class="table-header">
                 <h2 class="section-title">Recent Transactions</h2>
                 <div class="table-actions">
-                    <input type="text" id="searchInput" placeholder="Search transactions..." class="search-input" />
+                    <input type="text" id="searchInput" placeholder="Search transactions&hellip;" class="search-input" />
                     <select id="categoryFilter" class="filter-select">
                         <option value="">All Categories</option>
                         {% for category in category_names %}
@@ -205,30 +196,37 @@
                 </table>
             </div>
         </section>
-    </div>
+
+    </div><!-- /.container -->
 
     <script>
-        // Search functionality
+        // Amount input colour feedback
+        const amountInput = document.getElementById('amount');
+        amountInput.addEventListener('input', function () {
+            if (this.value < 0) {
+                this.style.color = '#ff4d6a';
+            } else if (this.value > 0) {
+                this.style.color = '#00c896';
+            } else {
+                this.style.color = '';
+            }
+        });
+
+        // Table filter
         document.getElementById('searchInput').addEventListener('input', filterTable);
         document.getElementById('categoryFilter').addEventListener('change', filterTable);
 
         function filterTable() {
             const searchTerm = document.getElementById('searchInput').value.toLowerCase();
             const categoryFilter = document.getElementById('categoryFilter').value;
-            const rows = document.querySelectorAll('.transaction-row');
-
-            rows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                const category = row.dataset.category;
-
-                const matchesSearch = text.includes(searchTerm);
-                const matchesCategory = !categoryFilter || category === categoryFilter;
-
+            document.querySelectorAll('.transaction-row').forEach(row => {
+                const matchesSearch   = row.textContent.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || row.dataset.category === categoryFilter;
                 row.style.display = (matchesSearch && matchesCategory) ? '' : 'none';
             });
         }
 
-        // Set default date to now
+        // Default date to now
         const dateInput = document.getElementById('date');
         const now = new Date();
         now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
